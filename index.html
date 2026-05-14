@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>PuffManager</title>
+    <base href="/puff/" />
+    
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PuffManager">
+    
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <script type="text/javascript">
+        // Script per gestire il redirect dal 404.html di GitHub Pages
+        (function(l) {
+            if (l.search[1] === '/' ) {
+                var decoded = l.search.slice(1).split('&').map(function(s) { 
+                    return s.replace(/~and~/g, '&')
+                }).join('?');
+                window.history.replaceState(null, null,
+                    l.pathname.slice(0, -1) + decoded + l.hash
+                );
+            }
+        }(window.location))
+    </script>
+</head>
+
+<body class="bg-ios-background">
+    <div id="app">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="animate-pulse text-ios-blue font-semibold">Caricamento...</div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui" class="hidden fixed bottom-0 left-0 w-full p-4 bg-red-100 text-red-900">
+        Si è verificato un errore.
+        <a href="" class="underline font-bold">Ricarica</a>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>navigator.serviceWorker.register('service-worker.js');</script>
+</body>
+
+</html>
